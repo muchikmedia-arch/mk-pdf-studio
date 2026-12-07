@@ -4,7 +4,7 @@ import os
 import sys
 
 APP_NAME = "MK PDF Studio"
-APP_VERSION = "1.3.1"
+APP_VERSION = "1.4.0"
 APP_EDITION = "Etapa 2"
 APP_YEAR = "2026"
 DEVELOPER = "Muchik Media | Apps"

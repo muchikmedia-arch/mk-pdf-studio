@@ -8,7 +8,7 @@ from .dialogs import AboutDialog, SettingsDialog
 from .editor import EditorTab
 from .organize import OrganizeTab
 from .updater import UpdateBar, UpdateChecker, UpdateDialog
-from .bgpage import BgRemovePage
+from .bgpage import BgRemovePage, PdfSignaturePage
 from .share import ShareDialog
 from .widgets import Card, IconLabel, icon_button, refresh_button_icons
 from ..config import APP_NAME, APP_VERSION, COMPANY, LOCATION, settings
@@ -121,6 +121,8 @@ TOOLS_ITEMS = [
     ("water", "drop", "Marca de agua", "Agrega COPIA, BORRADOR u otro texto sobre las páginas.", pages.WatermarkPage),
     ("bg", "magic", "Quitar fondo a firma o sello", "Deja la firma o el sello sin fondo (PNG) y mejora su color.",
      BgRemovePage),
+    ("sigpdf", "sigcut", "Sacar firma de un PDF", "Recorta la firma o el sello de un PDF escaneado, sin fondo y "
+     "con buen color.", PdfSignaturePage),
     ("pass", "lock", "Contraseña", "Pon o quita la contraseña de un PDF.", pages.PasswordPage),
     ("clean", "clean", "Limpiar escaneo", "Quita hojas en blanco, gira y endereza páginas escaneadas.",
      pages.CleanPage),

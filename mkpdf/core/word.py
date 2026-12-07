@@ -106,7 +106,114 @@ def _fix_fonts(docx_path, scanned_font=None):
                 walk(part.paragraphs, part.tables)
             except Exception:
                 pass
+    try:
+        _fix_structure(d)
+    except Exception:
+        pass
     d.save(docx_path)
+
+
+def _fix_structure(d):
+    """Correcciones al documento que arma pdf2docx, para que Word, LibreOffice y WPS lo muestren igual
+    que el PDF:
+
+    - Enlaces (www…) bien ubicados en el párrafo; antes LibreOffice/WPS los borraban.
+    - Sin encabezado ni pie vacíos: con márgenes chicos empujaban todo el contenido hacia abajo.
+    - Textos dentro de casillas de alto fijo que no entraban (se veían cortados por abajo).
+    - Grosores de borde en números enteros, como pide el formato .docx.
+    """
+    from copy import deepcopy
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    body = d.element.body
+    W_R, W_RPR, W_HL = qn("w:r"), qn("w:rPr"), qn("w:hyperlink")
+
+    # 1) <w:r><w:rPr/><w:hyperlink>…</w:hyperlink></w:r>  ->  <w:hyperlink>…</w:hyperlink>
+    for r in list(body.iter(W_R)):
+        links = [c for c in r if c.tag == W_HL]
+        if not links:
+            continue
+        outer = r.find(W_RPR)
+        parent = r.getparent()
+        pos = parent.index(r)
+        for k, hl in enumerate(links):
+            for inner in hl.iter(W_R):
+                rpr = deepcopy(outer) if outer is not None else OxmlElement("w:rPr")
+                old = inner.find(W_RPR)
+                if old is not None:
+                    inner.remove(old)
+                if rpr.find(qn("w:rStyle")) is None:
+                    st = OxmlElement("w:rStyle")
+                    st.set(qn("w:val"), "Hyperlink")
+                    rpr.insert(0, st)
+                inner.insert(0, rpr)
+            r.remove(hl)
+            parent.insert(pos + 1 + k, hl)
+        if all(c.tag == W_RPR for c in r):
+            parent.remove(r)
+
+    # 2) encabezados y pies vacíos fuera
+    for sec in d.sections:
+        for part in (sec.header, sec.footer):
+            try:
+                if part.is_linked_to_previous:
+                    continue
+                el = part._element
+                has_text = any((t.text or "").strip() for t in el.iter(qn("w:t")))
+                has_obj = any(True for _ in el.iter(qn("w:drawing"))) or any(True for _ in el.iter(qn("w:pict")))
+                if not has_text and not has_obj:
+                    part.is_linked_to_previous = True
+            except Exception:
+                pass
+
+    # 3) texto que no entra en filas de alto exacto
+    W_P, W_TBL, W_TC = qn("w:p"), qn("w:tbl"), qn("w:tc")
+    for tr in body.iter(qn("w:tr")):
+        trpr = tr.find(qn("w:trPr"))
+        hgt = trpr.find(qn("w:trHeight")) if trpr is not None else None
+        if hgt is None or hgt.get(qn("w:hRule")) != "exact":
+            continue
+        try:
+            H = int(float(hgt.get(qn("w:val"))))
+        except Exception:
+            continue
+        for tc in tr.findall(W_TC):
+            tcpr = tc.find(qn("w:tcPr"))
+            if tcpr is not None and tcpr.find(qn("w:vMerge")) is not None:
+                continue
+            if tc.find(W_TBL) is not None:
+                continue
+            specs, total = [], 0
+            for p in tc.findall(W_P):
+                sp = p.find(qn("w:pPr") + "/" + qn("w:spacing"))
+                if sp is None or sp.get(qn("w:lineRule")) != "exact":
+                    specs = None
+                    break
+                vals = [int(float(sp.get(qn(a), "0") or 0)) for a in ("w:line", "w:before", "w:after")]
+                lines = 1 + sum(1 for _ in p.iter(qn("w:br")))
+                total += vals[0] * lines + vals[1] + vals[2]
+                specs.append((sp, vals))
+            room = H - 20
+            if not specs or total <= room or room <= 0:
+                continue
+            f = room / total
+            if f < 0.55:
+                continue
+            for sp, (line, before, after) in specs:
+                sp.set(qn("w:line"), str(max(20, int(line * f))))
+                sp.set(qn("w:before"), str(int(before * f)))
+                sp.set(qn("w:after"), str(int(after * f)))
+
+    # 4) grosor de bordes entero (w:sz="6.0" -> "6")
+    SZ = qn("w:sz")
+    for el in body.iter():
+        v = el.get(SZ)
+        if v and "." in v:
+            try:
+                el.set(SZ, str(max(1, int(round(float(v))))))
+            except Exception:
+                pass
 
 
 def analyze_document(src, pages=None, progress=NULL_PROGRESS):

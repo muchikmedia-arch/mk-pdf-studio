@@ -12,6 +12,7 @@ import numpy as np
 
 INK_COLORS = {
     "original": None,
+    "vivo": None,                 # color original, más oscuro y con más color (para escaneos desvaídos)
     "azul": (24, 52, 150),        # azul de lapicero
     "negro": (20, 20, 24),
     "rojo": (196, 18, 36),
@@ -54,6 +55,43 @@ def _background(rgb: np.ndarray) -> np.ndarray:
     bg = cv2.GaussianBlur(bg, (0, 0), max(1.0, sigma / 4))
     bg = np.maximum(bg, 30.0)
     return cv2.resize(bg, (w, h), interpolation=cv2.INTER_LINEAR)
+
+
+def _vivid(ink: np.ndarray, alpha: np.ndarray, k: float) -> np.ndarray:
+    """Aviva una tinta desvaída (escaneos claros): la oscurece y le devuelve su color.
+
+    - El tono se mide en promedio por zonas (no píxel por píxel), así el ruido del escaneo no
+      sale como puntitos de colores y una firma azul junto a un sello morado conservan cada uno
+      su color.
+    - Las tintas negras o grises (sin tono claro) siguen siendo neutras.
+    - Si la tinta ya es oscura y con color, casi no cambia.
+    """
+    lab = cv2.cvtColor((np.clip(ink, 0, 255) / 255.0).astype(np.float32), cv2.COLOR_RGB2Lab)
+    w = np.clip(alpha, 0, 1).astype(np.float32)
+    solid = w > 0.6
+    if solid.sum() < 20:
+        solid = w > 0.3
+    if not solid.any():
+        return ink
+    # luminosidad: llevar la tinta típica a un tono de lapicero (L≈34), solo oscureciendo
+    lm = float(np.median(lab[..., 0][solid]))
+    lt = min(lm, 34.0) / (k ** 0.6)
+    f = float(np.clip(lt / max(lm, 1.0), 0.25, 1.0))
+    lab[..., 0] = np.clip(lab[..., 0] * f, 3, 100)
+    # color: tono promedio de la zona, reforzado
+    h, wd = w.shape
+    sig = max(4.0, min(h, wd) / 6.0)
+    num = cv2.GaussianBlur(lab[..., 1:3] * w[..., None], (0, 0), sig)
+    den = cv2.GaussianBlur(w, (0, 0), sig)[..., None]
+    ab_local = num / np.maximum(den, 1e-3)
+    c = np.sqrt((ab_local ** 2).sum(axis=2, keepdims=True))
+    t = np.clip((c - 1.5) / 1.5, 0.0, 1.0)
+    ct = 46.0 * np.sqrt(k)
+    newc = np.maximum(c, c + t * (ct - c))
+    unit = ab_local / np.maximum(c, 1e-3)
+    lab[..., 1:3] = np.clip(lab[..., 1:3] * (1 - t) + unit * newc * t, -110, 110)
+    rgb = cv2.cvtColor(lab, cv2.COLOR_Lab2RGB)
+    return np.clip(rgb * 255.0, 0, 255)
 
 
 def remove_background(rgb: np.ndarray, sensitivity: int = 50, color: str = "original",
@@ -120,6 +158,9 @@ def remove_background(rgb: np.ndarray, sensitivity: int = 50, color: str = "orig
         alpha = 1.0 - (1.0 - alpha) ** k
         if k > 1:
             ink = ink * (1.0 - 0.18 * (k - 1))
+    elif color == "vivo":
+        ink = _vivid(ink, alpha, k)
+        alpha = 1.0 - (1.0 - alpha) ** (1.15 + max(0.0, k - 1) * 0.6)
     else:
         hsv = cv2.cvtColor((ink / 255.0).astype(np.float32), cv2.COLOR_RGB2HSV)
         hsv[..., 1] = np.clip(hsv[..., 1] * k, 0, 1)

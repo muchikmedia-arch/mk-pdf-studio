@@ -1,12 +1,13 @@
 {
-  "version": "1.3.1",
-  "date": "2026-11-22",
+  "version": "1.4.0",
+  "date": "2026-12-07",
   "notes": [
-    "Créditos actualizados: Muchik Media | Apps · Trujillo - Perú",
-    "Incluye todas las mejoras de la 1.3.0: arrastrar páginas, foliado 1/20 con color, quitar fondo a firmas y sellos, tamaño en cm y botón Compartir"
+    "Nueva herramienta: Sacar firma o sello de un PDF escaneado (se marca con el mouse, sale sin fondo, con buen color y de su tamaño real)",
+    "Nuevo color «más vivo» para firmas y sellos que salen desvaídos en el escaneo, y botón Copiar imagen para pegarla en Word",
+    "PDF a Word más preciso: ya no se pierden líneas de los recuadros, los textos quedan a la misma altura que en el PDF, vuelven los espacios y los enlaces, y las tablas se ven bien también en WPS y LibreOffice"
   ],
-  "installer": "https://github.com/muchikmedia-arch/mk-pdf-studio/raw/descargas/MK-PDF-Studio-Instalador-1.3.1.exe",
-  "sha256": "a99e613ee1c21717ce41fc51918e04f76ff24a30671ab13bf9427abd0f06c784",
-  "size": 75208202,
+  "installer": "https://github.com/muchikmedia-arch/mk-pdf-studio/raw/descargas/MK-PDF-Studio-Instalador-1.4.0.exe",
+  "sha256": "71a4e5e4b4d7c409468e564f061b5c4113c04dfba647f561c2aaa134ffaebe6b",
+  "size": 75214729,
   "page": "https://github.com/muchikmedia-arch/mk-pdf-studio#descargar"
 }

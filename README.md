@@ -8,7 +8,7 @@ Web: [www.muchikmedia.com](https://www.muchikmedia.com) · Correo: muchikmedia@g
 
 ## Descargar
 
-**[Descargar MK PDF Studio para Windows](https://github.com/muchikmedia-arch/mk-pdf-studio/raw/descargas/MK-PDF-Studio-Instalador.exe)** (75 MB) · versión 1.3.1
+**[Descargar MK PDF Studio para Windows](https://github.com/muchikmedia-arch/mk-pdf-studio/raw/descargas/MK-PDF-Studio-Instalador.exe)** (75 MB) · versión 1.4.0
 
 Requiere Windows 10 u 11 de 64 bits. No necesita permisos de administrador.
 Si ya lo tienes instalado, el programa te avisa solo cuando hay una versión nueva.
@@ -35,6 +35,7 @@ Si ya lo tienes instalado, el programa te avisa solo cuando hay una versión nue
 - Todas las páginas a tamaño A4, Carta u Oficio
 - Unir / armar expediente (PDF, fotos, Word y Excel), dividir, comprimir
 - Quitar el fondo a firmas y sellos (PNG transparente) y mejorar su color
+- Sacar una firma o sello de un PDF escaneado: se marca con el mouse y sale sin fondo, con buen color y de su tamaño real
 - Fotos del celular a PDF tipo escáner, marca de agua, contraseña, limpiar escaneos, buscar en una carpeta
 
 El programa avisa cuando hay una versión nueva y se actualiza con un clic.

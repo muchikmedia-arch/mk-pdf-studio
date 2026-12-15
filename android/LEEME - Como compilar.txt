@@ -1,0 +1,46 @@
+MK PDF Studio para Android - versión 1.0.0
+Desarrollado por Muchik Media | Apps - Trujillo, Perú
+==========================================================
+
+QUÉ HACE
+- Escanear documentos con la cámara: encuentra los bordes de la hoja en vivo (marco verde),
+  puede tomar la foto sola cuando la hoja está quieta, y arma un PDF con todas las páginas.
+  Si no encuentra bien los bordes, abre «Ajustar bordes» para mover las 4 esquinas (con lupa).
+- DNI en una hoja A4: dos fotos del DNI (cámara, galería o compartidas desde WhatsApp),
+  quita el fondo (mesa, tela, cuaderno), endereza, aclara, y pone las dos caras en una hoja A4
+  a tamaño real (8,6 × 5,4 cm) o más grande (125 %, 150 %, 200 %). Botón «Girar» si sale de cabeza.
+- Fotos a PDF: fotos de la galería -> PDF limpio (filtros Documento, Color, Gris, Blanco y negro).
+- Mis documentos: abrir, compartir por WhatsApp, imprimir o borrar los PDF.
+- Desde WhatsApp: «Compartir» una foto -> MK PDF Studio -> «DNI en hoja A4» o «Hacer un PDF».
+- Todo funciona sin internet y sin anuncios. Los PDF también se copian a Descargas/MK PDF Studio.
+
+REQUISITOS
+- Android Studio Ladybug (2024.2) o más nuevo.
+- La primera vez necesita internet para descargar las librerías (CameraX, OpenCV, etc.).
+- La app funciona en Android 7.0 o superior.
+
+CÓMO ABRIRLO
+1. Descomprime el ZIP. Queda la carpeta «MK PDF Studio Android».
+2. En Android Studio: File > Open... y elige esa carpeta (la que tiene settings.gradle.kts).
+3. Espera a que termine «Gradle sync» abajo (la primera vez puede tardar 5 a 15 minutos).
+   Si Android Studio ofrece actualizar el «Android Gradle Plugin», puedes aceptar.
+
+PROBARLO EN TU CELULAR
+- Conecta el celular por USB con «Depuración USB» activada y presiona el botón verde ▶ (Run).
+
+GENERAR EL APK PARA COMPARTIR (firmado)
+Opción A (más fácil): en Android Studio abre la pestaña «Terminal» (abajo) y escribe:
+      .\gradlew assembleRelease
+   El APK queda en:  app\build\outputs\apk\release\app-release.apk
+Opción B: menú View > Tool Windows > Build Variants, cambia «app» a «release»,
+   y luego Build > Build App Bundle(s) / APK(s) > Build APK(s).
+
+MUY IMPORTANTE: LA LLAVE DE FIRMA
+- Los archivos «mkpdfstudio-firma.jks» y «keystore.properties» son la llave con la que se firma
+  la app. Guárdalos en un lugar seguro (por ejemplo una USB y tu Google Drive).
+- Sin esa llave NO se podrán instalar actualizaciones encima de la app ya instalada en los
+  celulares (habría que desinstalar y volver a instalar).
+- No los subas a GitHub ni los compartas.
+
+SI APARECE UN ERROR AL COMPILAR
+- Copia el mensaje de error (pestaña «Build») y envíamelo para corregirlo.

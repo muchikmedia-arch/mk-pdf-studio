@@ -28,6 +28,19 @@ def _order(pts):
 
 def find_document(img: np.ndarray):
     """Busca los 4 bordes de la hoja en la foto. Devuelve los puntos o None."""
+    try:
+        from . import docdetect
+        quad, conf = docdetect.find_quad(cv2.cvtColor(img, cv2.COLOR_BGR2RGB), "page")
+        if conf >= 0.45:
+            h, w = img.shape[:2]
+            area = abs(cv2.contourArea(quad.reshape(-1, 1, 2)))
+            return None if area > 0.97 * w * h else quad.astype(np.float32)
+    except Exception:
+        pass
+    return _find_document_simple(img)
+
+
+def _find_document_simple(img: np.ndarray):
     h, w = img.shape[:2]
     scale = 1000.0 / max(h, w)
     small = cv2.resize(img, (int(w * scale), int(h * scale))) if scale < 1 else img.copy()

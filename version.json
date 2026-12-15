@@ -1,13 +1,12 @@
 {
-  "version": "1.4.0",
-  "date": "2026-12-07",
+  "version": "1.5.0",
+  "date": "2026-12-15",
   "notes": [
-    "Nueva herramienta: Sacar firma o sello de un PDF escaneado (se marca con el mouse, sale sin fondo, con buen color y de su tamaño real)",
-    "Nuevo color «más vivo» para firmas y sellos que salen desvaídos en el escaneo, y botón Copiar imagen para pegarla en Word",
-    "PDF a Word más preciso: ya no se pierden líneas de los recuadros, los textos quedan a la misma altura que en el PDF, vuelven los espacios y los enlaces, y las tablas se ven bien también en WPS y LibreOffice"
+    "Nueva herramienta: DNI en una hoja A4. Las fotos del DNI (sobre mesa, tela o cuaderno, chuecas u oscuras) se recortan, enderezan, aclaran y van a una hoja A4 a tamaño real, lista para imprimir",
+    "Fotos a PDF: encuentra mejor los bordes de la hoja en la foto"
   ],
-  "installer": "https://github.com/muchikmedia-arch/mk-pdf-studio/raw/descargas/MK-PDF-Studio-Instalador-1.4.0.exe",
-  "sha256": "71a4e5e4b4d7c409468e564f061b5c4113c04dfba647f561c2aaa134ffaebe6b",
-  "size": 75214729,
+  "installer": "https://github.com/muchikmedia-arch/mk-pdf-studio/raw/descargas/MK-PDF-Studio-Instalador-1.5.0.exe",
+  "sha256": "616dae386bd6f15627e4934b560680fff7cb235f61201daf09ab17e27a0f1aca",
+  "size": 75393816,
   "page": "https://github.com/muchikmedia-arch/mk-pdf-studio#descargar"
 }

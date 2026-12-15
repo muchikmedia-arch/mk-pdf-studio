@@ -9,6 +9,7 @@ from .editor import EditorTab
 from .organize import OrganizeTab
 from .updater import UpdateBar, UpdateChecker, UpdateDialog
 from .bgpage import BgRemovePage, PdfSignaturePage
+from .dnipage import DniPage
 from .share import ShareDialog
 from .widgets import Card, IconLabel, icon_button, refresh_button_icons
 from ..config import APP_NAME, APP_VERSION, COMPANY, LOCATION, settings
@@ -118,6 +119,8 @@ TOOLS_ITEMS = [
      pages.CompressPage),
     ("photos", "camera", "Fotos a PDF (escáner)", "Convierte fotos del celular en un documento limpio.",
      pages.PhotosPage),
+    ("dni", "idcard", "DNI en una hoja A4", "Endereza y aclara las fotos del DNI y pon las dos caras en una "
+     "hoja A4, a tamaño real.", DniPage),
     ("water", "drop", "Marca de agua", "Agrega COPIA, BORRADOR u otro texto sobre las páginas.", pages.WatermarkPage),
     ("bg", "magic", "Quitar fondo a firma o sello", "Deja la firma o el sello sin fondo (PNG) y mejora su color.",
      BgRemovePage),

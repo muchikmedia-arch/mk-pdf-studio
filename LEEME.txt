@@ -1,4 +1,4 @@
-MK PDF Studio - Versión 1.4.0
+MK PDF Studio - Versión 1.5.0
 Desarrollado por Muchik Media | Apps - Trujillo, Perú
 Web: www.muchikmedia.com   Correo: muchikmedia@gmail.com
 
@@ -26,6 +26,8 @@ QUÉ PUEDE HACER
     - Quitar el fondo a firmas y sellos y mejorar su color
     - Sacar una firma o sello de un PDF escaneado: se marca con el mouse y sale
       sin fondo, con buen color y de su tamaño real
+    - DNI en una hoja A4: fotos del DNI (aunque vengan sobre mesa, tela o cuaderno,
+      chuecas u oscuras) recortadas, enderezadas, aclaradas y a tamaño real
     - Dividir, comprimir, fotos a PDF tipo escáner
     - Marca de agua, contraseña, limpiar escaneos, buscar en una carpeta
 

@@ -19,10 +19,10 @@ RUNTIME_SKIP = [
     "Library/bin/*.pdb", "*.pdb", "tcl", "Library/bin/sqlite3.exe",
 ]
 
-PYSIDE_KEEP_DLL = {"Qt6Core.dll", "Qt6Gui.dll", "Qt6Widgets.dll", "Qt6Svg.dll", "pyside6.abi3.dll",
+PYSIDE_KEEP_DLL = {"Qt6Core.dll", "Qt6Gui.dll", "Qt6Widgets.dll", "Qt6Svg.dll", "Qt6PrintSupport.dll", "pyside6.abi3.dll",
                    "msvcp140.dll", "msvcp140_1.dll", "msvcp140_2.dll", "msvcp140_codecvt_ids.dll",
                    "vcruntime140.dll", "vcruntime140_1.dll", "concrt140.dll"}
-PYSIDE_KEEP_PYD = {"QtCore.pyd", "QtGui.pyd", "QtWidgets.pyd", "QtSvg.pyd"}
+PYSIDE_KEEP_PYD = {"QtCore.pyd", "QtGui.pyd", "QtWidgets.pyd", "QtSvg.pyd", "QtPrintSupport.pyd"}
 PYSIDE_KEEP_PLUGINS = {"platforms", "imageformats", "iconengines", "styles"}
 
 PKG_SKIP = ["*/__pycache__", "*.pyi", "cv2/opencv_videoio_ffmpeg*.dll", "pymupdf/layout", "pymupdf/mupdf-devel",
